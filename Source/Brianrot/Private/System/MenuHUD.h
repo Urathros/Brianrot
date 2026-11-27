@@ -13,5 +13,17 @@ UCLASS()
 class AMenuHUD : public AHUD
 {
 	GENERATED_BODY()
+public:
+	AMenuHUD();
+	virtual void BeginPlay() override;
+
+private:
+	static const FString MENU_WIDGET_PATH;
+
+	UPROPERTY( BlueprintReadWrite, EditDefaultsOnly, 
+			   meta = (DisplayName = "Menu Class", Category = "GUI", AllowPrivateAccess = "true"))
+		TSubclassOf<class UUserWidget> MenuClass = nullptr;
 	
+		
+	class BRIANROT_API UMainMenuWidget* MenuWidget = nullptr;
 };
