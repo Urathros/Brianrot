@@ -6,16 +6,14 @@
 #include "GameFramework/HUD.h"
 #include "InGameHUD.generated.h"
 
-UENUM(meta = (Bitflags))
+UENUM(meta = (Bitflags, UseEnumValuesAsMaskValuesInEditor = "true"))
 enum class EWidgetVisibility : uint8
 {
-	None = 0,
+	None = 0 UMETA(Hidden),
 	Hud = 1 << 0,
 	Death = 1 << 1,
 	Pause = 1 << 2,
-	Count
 };
-
 ENUM_CLASS_FLAGS(EWidgetVisibility);
 
 /**

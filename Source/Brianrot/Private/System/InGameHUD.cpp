@@ -19,27 +19,21 @@ AInGameHUD::AInGameHUD()
 
 void AInGameHUD::SetWidgetVisibility(int32 Flags)
 {
+	const EWidgetVisibility VisFlags = static_cast<EWidgetVisibility>(Flags);
 
-	const EWidgetVisibility CharacterFlags =
-		static_cast<EWidgetVisibility>(Flags);
+	auto Apply = [VisFlags](UUserWidget* Widget, EWidgetVisibility Flag)
+		{
+			if (Widget)
+				Widget->SetVisibility(EnumHasAnyFlags(VisFlags, Flag)
+					? ESlateVisibility::Visible
+					: ESlateVisibility::Hidden);
+		};
 
-	if (EnumHasAnyFlags(CharacterFlags, EWidgetVisibility::Hud))
-		if (HUDWidget) HUDWidget->SetVisibility(ESlateVisibility::Visible);
-	else if (!EnumHasAnyFlags(CharacterFlags, EWidgetVisibility::Hud))
-		if (HUDWidget) HUDWidget->SetVisibility(ESlateVisibility::Hidden);
-
-	
-	if (EnumHasAnyFlags(CharacterFlags, EWidgetVisibility::Death))
-		if (DeathWidget) DeathWidget->SetVisibility(ESlateVisibility::Visible);
-	else if (!EnumHasAnyFlags(CharacterFlags, EWidgetVisibility::Death))
-		if (DeathWidget) DeathWidget->SetVisibility(ESlateVisibility::Hidden);
-	
-	
-	if (EnumHasAnyFlags(CharacterFlags, EWidgetVisibility::Pause))
-		if (PauseWidget) PauseWidget->SetVisibility(ESlateVisibility::Visible);
-	else if (!EnumHasAnyFlags(CharacterFlags, EWidgetVisibility::Pause))
-		if (PauseWidget) PauseWidget->SetVisibility(ESlateVisibility::Hidden);
+	Apply(HUDWidget, EWidgetVisibility::Hud);
+	Apply(DeathWidget, EWidgetVisibility::Death);
+	Apply(PauseWidget, EWidgetVisibility::Pause);
 }
+
 
 void AInGameHUD::BeginPlay()
 {
@@ -48,6 +42,8 @@ void AInGameHUD::BeginPlay()
 		if (HUDWidget = CreateWidget<UHUDWidget>(GetWorld(), HUDClass); HUDWidget)
 		{
 			HUDWidget->AddToViewport();
+			HUDWidget->SetVisibility(ESlateVisibility::Hidden);
+
 		}
 	}
 
@@ -57,6 +53,7 @@ void AInGameHUD::BeginPlay()
 		if (DeathWidget = CreateWidget<UDeathWidget>(GetWorld(), DeathClass); DeathWidget)
 		{
 			DeathWidget->AddToViewport();
+			DeathWidget->SetVisibility(ESlateVisibility::Hidden);
 		}
 	}
 
@@ -66,6 +63,7 @@ void AInGameHUD::BeginPlay()
 		if (PauseWidget = CreateWidget<UPauseMenuWidget>(GetWorld(), PauseClass); PauseWidget)
 		{
 			PauseWidget->AddToViewport();
+			PauseWidget->SetVisibility(ESlateVisibility::Hidden);
 		}
 	}
 }
