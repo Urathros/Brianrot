@@ -13,5 +13,30 @@ UCLASS()
 class AInGameHUD : public AHUD
 {
 	GENERATED_BODY()
+public:
+	AInGameHUD();
+	virtual void BeginPlay() override;
+
+private:
+	static const FString HUD_WIDGET_PATH;
+	static const FString DEATH_WIDGET_PATH;
+	static const FString PAUSE_WIDGET_PATH;
+
+	UPROPERTY(BlueprintReadWrite, EditDefaultsOnly,
+		meta = (DisplayName = "HUD Class", Category = "GUI", AllowPrivateAccess = "true"))
+	TSubclassOf<class UUserWidget> HUDClass = nullptr;
+
+	UPROPERTY(BlueprintReadWrite, EditDefaultsOnly,
+		meta = (DisplayName = "Death Class", Category = "GUI", AllowPrivateAccess = "true"))
+	TSubclassOf<class UUserWidget> DeathClass = nullptr;
+
+	UPROPERTY(BlueprintReadWrite, EditDefaultsOnly,
+		meta = (DisplayName = "Pause Class", Category = "GUI", AllowPrivateAccess = "true"))
+	TSubclassOf<class UUserWidget> PauseClass = nullptr;
+
+
+	class BRIANROT_API UHUDWidget* HUDWidget = nullptr;
+	class BRIANROT_API UDeathWidget* DeathWidget = nullptr;
+	class BRIANROT_API UPauseMenuWidget* PauseWidget = nullptr;
 	
 };
