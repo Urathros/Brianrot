@@ -17,6 +17,30 @@ AInGameHUD::AInGameHUD()
 	if (!PauseClass) PauseClass = ConstructorHelpers::FClassFinder<UUserWidget>(*PAUSE_WIDGET_PATH).Class;
 }
 
+void AInGameHUD::SetWidgetVisibility(int32 Flags)
+{
+
+	const EWidgetVisibility CharacterFlags =
+		static_cast<EWidgetVisibility>(Flags);
+
+	if (EnumHasAnyFlags(CharacterFlags, EWidgetVisibility::Hud))
+		if (HUDWidget) HUDWidget->SetVisibility(ESlateVisibility::Visible);
+	else if (!EnumHasAnyFlags(CharacterFlags, EWidgetVisibility::Hud))
+		if (HUDWidget) HUDWidget->SetVisibility(ESlateVisibility::Hidden);
+
+	
+	if (EnumHasAnyFlags(CharacterFlags, EWidgetVisibility::Death))
+		if (DeathWidget) DeathWidget->SetVisibility(ESlateVisibility::Visible);
+	else if (!EnumHasAnyFlags(CharacterFlags, EWidgetVisibility::Death))
+		if (DeathWidget) DeathWidget->SetVisibility(ESlateVisibility::Hidden);
+	
+	
+	if (EnumHasAnyFlags(CharacterFlags, EWidgetVisibility::Pause))
+		if (PauseWidget) PauseWidget->SetVisibility(ESlateVisibility::Visible);
+	else if (!EnumHasAnyFlags(CharacterFlags, EWidgetVisibility::Pause))
+		if (PauseWidget) PauseWidget->SetVisibility(ESlateVisibility::Hidden);
+}
+
 void AInGameHUD::BeginPlay()
 {
 	if (HUDClass)

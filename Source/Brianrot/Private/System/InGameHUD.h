@@ -6,6 +6,18 @@
 #include "GameFramework/HUD.h"
 #include "InGameHUD.generated.h"
 
+UENUM(meta = (Bitflags))
+enum class EWidgetVisibility : uint8
+{
+	None = 0,
+	Hud = 1 << 0,
+	Death = 1 << 1,
+	Pause = 1 << 2,
+	Count
+};
+
+ENUM_CLASS_FLAGS(EWidgetVisibility);
+
 /**
  * 
  */
@@ -15,6 +27,11 @@ class AInGameHUD : public AHUD
 	GENERATED_BODY()
 public:
 	AInGameHUD();
+
+	UFUNCTION(BlueprintCallable, Category = "GUI")
+	void SetWidgetVisibility( UPARAM(meta = (Bitmask, BitmaskEnum = "EWidgetVisibility"))
+							  int32 Flags );
+
 	virtual void BeginPlay() override;
 
 private:
