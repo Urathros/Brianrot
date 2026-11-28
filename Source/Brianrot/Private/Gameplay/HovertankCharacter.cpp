@@ -21,20 +21,13 @@ AHovertankCharacter::AHovertankCharacter(const FObjectInitializer& ObjectInitial
 {
 	PrimaryActorTick.bCanEverTick = true;
 
-	auto* moveComp = GetHoverMovementComponent();
-	if (!moveComp) return;
-	// 2D Side Scroller Constraint
-	moveComp->bConstrainToPlane = true;
-
-    // Constrain movement to X/Z plane
-	moveComp->SetPlaneConstraintNormal(
-        FVector(0.0f, 1.0f, 0.0f)
-    );
+	MovementComp = GetHoverMovementComponent();
+	if (!MovementComp) return;
+	
 
     // Don't rotate character automatically
     bUseControllerRotationYaw = false;
 
-	moveComp->bOrientRotationToMovement = false;
  	// Set this character to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	//PrimaryActorTick.bCanEverTick = true;
 
@@ -96,6 +89,8 @@ void AHovertankCharacter::NotifyControllerChanged()
 void AHovertankCharacter::HandleMovingRight(const float Value)
 {
 	UE_LOG(LogTemp, Warning, TEXT("Hovertank moves right! %f"), Value);
+
+	AddMovementInput(FVector::RightVector, Value);
 }
 
 void AHovertankCharacter::HandleMovingLeft(const float Value)
@@ -107,11 +102,13 @@ void AHovertankCharacter::HandleMovingLeft(const float Value)
 void AHovertankCharacter::HandleJumpStarting()
 {
 	UE_LOG(LogTemp, Warning, TEXT("Hovertank start jumping!"));
+	Jump();
 }
 
 void AHovertankCharacter::HandleJumpStopping()
 {
 	UE_LOG(LogTemp, Warning, TEXT("Hovertank ends jumping!"));
+	StopJumping();
 }
 
 UHovertankMovementComponent* AHovertankCharacter::GetHoverMovementComponent() const
