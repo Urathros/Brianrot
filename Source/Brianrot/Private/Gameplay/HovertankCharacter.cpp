@@ -45,6 +45,18 @@ AHovertankCharacter::AHovertankCharacter(const FObjectInitializer& ObjectInitial
 
 	TurretMeshComp->SetupAttachment(GetMesh());
 
+	MuzzlePoint = CreateDefaultSubobject<USceneComponent>(TEXT("Muzzle Point"));
+
+
+	if (!MuzzlePoint)
+	{
+		UE_LOG(LogTemp, Error,
+			TEXT("Muzzle Point Component couldn't load!"));
+		return;
+	}
+
+	MuzzlePoint->SetupAttachment(TurretMeshComp);
+
 	
 	if(!CameraBoom) CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
 	if (!CameraBoom)
@@ -132,13 +144,25 @@ void AHovertankCharacter::HandleJumpStopping()
 void AHovertankCharacter::HandleShooting()
 {
 	UE_LOG(LogTemp, Warning, TEXT("Shooting Bullets all the time!"));
+	if (!GetWorld() || !BulletAsset || !MuzzlePoint) return;
 	if (GetWorld())
 	{
 		FActorSpawnParameters SpawnParams;
 		SpawnParams.Owner = this;
 		SpawnParams.Instigator = this;
 
-		auto* bullet = GetWorld()->SpawnActor<ABulletActor>(BulletAsset, GetActorLocation(), TurretMeshComp->GetComponentRotation(), SpawnParams);
+		auto SpawnTransform = MuzzlePoint->GetComponentTransform();
+
+		auto CorrectedRotation = SpawnTransform.Rotator();
+		CorrectedRotation.Roll += 90.0f;
+
+		SpawnTransform.SetRotation(CorrectedRotation.Quaternion());
+
+		ABulletActor* bullet = GetWorld()->SpawnActor<ABulletActor>(
+			BulletAsset,
+			SpawnTransform,
+			SpawnParams
+		);
 
 		if (!bullet)
 		{

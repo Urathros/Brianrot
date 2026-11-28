@@ -34,7 +34,6 @@ auto UTurretMoveComponent::SetMeshComponent(TObjectPtr<UStaticMeshComponent> a_T
 	return *this;
 }
 
-
 // Called when the game starts
 void UTurretMoveComponent::BeginPlay()
 {

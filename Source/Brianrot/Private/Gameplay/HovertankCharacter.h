@@ -128,6 +128,11 @@ private:
 			   meta = (DisplayName = "Turret Movement", Category = "Component", AllowPrivateAccess = "true" ) )
 		TObjectPtr<UTurretMoveComponent> TurretMoveComp = nullptr;
 
+
+	UPROPERTY( BlueprintReadWrite, EditDefaultsOnly,
+			   meta = (DisplayName = "Muzzle Point", Category = "Component", AllowPrivateAccess = "true" ) )
+		TObjectPtr < USceneComponent> MuzzlePoint = nullptr;
+
 	UPROPERTY( BlueprintReadWrite, EditDefaultsOnly,
 		   meta = ( DisplayName = "Steer", Category = "Input", AllowPrivateAccess = "true" ) )
 	float Steer = 0.f;
