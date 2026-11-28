@@ -10,6 +10,7 @@
 #include "Camera/CameraComponent.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "Gameplay/HovertankMovementComponent.h"
+#include "Gameplay/TurretMoveComponent.h"
 
 
 const FString AHovertankCharacter::TURRET_MESH_COMP_NAME = FString(TEXT("Turret Mesh"));
@@ -21,8 +22,8 @@ AHovertankCharacter::AHovertankCharacter(const FObjectInitializer& ObjectInitial
 {
 	PrimaryActorTick.bCanEverTick = true;
 
-	MovementComp = GetHoverMovementComponent();
-	if (!MovementComp) return;
+	ChassisMoveComp = GetHoverMovementComponent();
+	if (!ChassisMoveComp) return;
 	
 
     // Don't rotate character automatically
@@ -66,6 +67,14 @@ AHovertankCharacter::AHovertankCharacter(const FObjectInitializer& ObjectInitial
 	FollowCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
 	FollowCamera->bUsePawnControlRotation = false;
 
+	if (!TurretMoveComp) TurretMoveComp = CreateDefaultSubobject<UTurretMoveComponent>(TEXT("Turret Movement"));
+	if (!TurretMoveComp)
+	{
+		UE_LOG(LogTemp, Error, TEXT("Turret Movement Component couldn't load!"));
+		return;
+	}
+	TurretMoveComp->SetRootComponent(RootComponent);
+
 }
 
 void AHovertankCharacter::OnConstruction(const FTransform& Transform)
@@ -77,6 +86,8 @@ void AHovertankCharacter::OnConstruction(const FTransform& Transform)
 	if (ChassisMeshAsset && ChassisMeshComp) ChassisMeshComp->SetSkeletalMesh(ChassisMeshAsset);
 
 	if (TurretMeshAsset && TurretMeshComp) TurretMeshComp->SetStaticMesh(TurretMeshAsset);
+
+	if (TurretMoveComp && TurretMeshComp) TurretMoveComp->SetMeshComponent(TurretMeshComp);
 }
 
 void AHovertankCharacter::NotifyControllerChanged()
@@ -84,30 +95,26 @@ void AHovertankCharacter::NotifyControllerChanged()
 	Super::NotifyControllerChanged();
 
 	if (!PC) PC = GetController<APlayerController>();
+	if (TurretMoveComp && PC) TurretMoveComp->SetPlayerController(PC);
 }
 
 void AHovertankCharacter::HandleMovingRight(const float Value)
 {
-	UE_LOG(LogTemp, Warning, TEXT("Hovertank moves right! %f"), Value);
-
 	AddMovementInput(FVector::RightVector, Value);
 }
 
 void AHovertankCharacter::HandleMovingLeft(const float Value)
 {
-	UE_LOG(LogTemp, Warning, TEXT("Hovertank moves left! %f"), Value);
 	HandleMovingRight(-Value);
 }
 
 void AHovertankCharacter::HandleJumpStarting()
 {
-	UE_LOG(LogTemp, Warning, TEXT("Hovertank start jumping!"));
 	Jump();
 }
 
 void AHovertankCharacter::HandleJumpStopping()
 {
-	UE_LOG(LogTemp, Warning, TEXT("Hovertank ends jumping!"));
 	StopJumping();
 }
 

@@ -10,6 +10,7 @@ class BRIANROT_API ABulletActor;
 class USpringArmComponent;
 class UCameraComponent;
 class BRIANROT_API UHovertankMovementComponent;
+class BRIANROT_API UTurretMoveComponent;
 
 UCLASS()
 class AHovertankCharacter : public ACharacter
@@ -88,8 +89,12 @@ private:
 		TObjectPtr<UCameraComponent> FollowCamera = nullptr;
 		
 	UPROPERTY( BlueprintReadWrite, EditDefaultsOnly,
-			   meta = ( DisplayName = "Movement", Category = "Component", AllowPrivateAccess = "true" ) )
-		TObjectPtr<UHovertankMovementComponent> MovementComp = nullptr;
+			   meta = ( DisplayName = "Chassis Movement", Category = "Component", AllowPrivateAccess = "true" ) )
+		TObjectPtr<UHovertankMovementComponent> ChassisMoveComp = nullptr;
+
+	UPROPERTY( BlueprintReadWrite, EditDefaultsOnly,
+			   meta = (DisplayName = "Turret Movement", Category = "Component", AllowPrivateAccess = "true" ) )
+		TObjectPtr<UTurretMoveComponent> TurretMoveComp = nullptr;
 
 	UPROPERTY( BlueprintReadWrite, EditDefaultsOnly,
 		   meta = ( DisplayName = "Steer", Category = "Input", AllowPrivateAccess = "true" ) )

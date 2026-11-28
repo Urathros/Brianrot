@@ -2,6 +2,7 @@
 
 
 #include "Gameplay/HovertankMovementComponent.h"
+#include "Gameplay/TurretMoveComponent.h"
 
 UHovertankMovementComponent::UHovertankMovementComponent()
 {
@@ -19,7 +20,7 @@ UHovertankMovementComponent::UHovertankMovementComponent()
     bConstrainToPlane = true;
 
     SetPlaneConstraintNormal( FVector::ForwardVector );
-    SetPlaneConstraintOrigin(FVector::ZeroVector);
+    //SetPlaneConstraintOrigin(FVector::ZeroVector);
 
     bOrientRotationToMovement = false;
 }
@@ -30,11 +31,11 @@ void UHovertankMovementComponent::ConstrainHorizontal()
 
     FVector Location = UpdatedComponent->GetComponentLocation();
 
-    Location.Y = 0.0f;
+    Location.X = 0.0f;
 
     UpdatedComponent->SetWorldLocation( Location, false, nullptr, ETeleportType::TeleportPhysics );
 
-    Velocity.Y = 0.0f;
+    Velocity.X = 0.0f;
 }
 
 void UHovertankMovementComponent::PhysWalking(float DeltaTime, int32 Iterations)
