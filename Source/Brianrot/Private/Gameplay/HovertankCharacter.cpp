@@ -9,22 +9,32 @@
 #include "GameFramework/Controller.h"
 #include "Camera/CameraComponent.h"
 #include "GameFramework/SpringArmComponent.h"
+#include "Gameplay/HovertankMovementComponent.h"
 
 
 const FString AHovertankCharacter::TURRET_MESH_COMP_NAME = FString(TEXT("Turret Mesh"));
 
 // Sets default values
-AHovertankCharacter::AHovertankCharacter()
+AHovertankCharacter::AHovertankCharacter(const FObjectInitializer& ObjectInitializer)
+	: Super( ObjectInitializer.SetDefaultSubobjectClass< UHovertankMovementComponent>(AHovertankCharacter::CharacterMovementComponentName) )
+
 {
 	PrimaryActorTick.bCanEverTick = true;
 
-	// Don't rotate when the controller rotates. Let that just affect the camera.
-	bUseControllerRotationPitch = false;
-	bUseControllerRotationYaw = false;
-	bUseControllerRotationRoll = false;
+	auto* moveComp = GetHoverMovementComponent();
+	if (!moveComp) return;
+	// 2D Side Scroller Constraint
+	moveComp->bConstrainToPlane = true;
 
-	// Configure character movement
-	GetCharacterMovement()->bOrientRotationToMovement = true;
+    // Constrain movement to X/Z plane
+	moveComp->SetPlaneConstraintNormal(
+        FVector(0.0f, 1.0f, 0.0f)
+    );
+
+    // Don't rotate character automatically
+    bUseControllerRotationYaw = false;
+
+	moveComp->bOrientRotationToMovement = false;
  	// Set this character to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	//PrimaryActorTick.bCanEverTick = true;
 
@@ -104,6 +114,12 @@ void AHovertankCharacter::HandleJumpStopping()
 	UE_LOG(LogTemp, Warning, TEXT("Hovertank ends jumping!"));
 }
 
+UHovertankMovementComponent* AHovertankCharacter::GetHoverMovementComponent() const
+{
+	auto* moveComp = GetCharacterMovement();
+	return (moveComp->IsA<UHovertankMovementComponent>()) ? Cast<UHovertankMovementComponent>(moveComp): nullptr;
+}
+
 
 // Called when the game starts or when spawned
 void AHovertankCharacter::BeginPlay()
@@ -118,12 +134,6 @@ void AHovertankCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
-	if (CameraBoom)
-	{
-		UE_LOG(LogTemp, Warning,
-			TEXT("Camera Distance: %f"),
-			CameraBoom->TargetArmLength);
-	}
 	if (!PC) return;
 
 	 Steer = 0.f;

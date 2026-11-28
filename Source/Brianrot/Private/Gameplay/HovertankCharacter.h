@@ -9,6 +9,7 @@
 class BRIANROT_API ABulletActor;
 class USpringArmComponent;
 class UCameraComponent;
+class BRIANROT_API UHovertankMovementComponent;
 
 UCLASS()
 class AHovertankCharacter : public ACharacter
@@ -17,7 +18,7 @@ class AHovertankCharacter : public ACharacter
 
 public:
 	// Sets default values for this character's properties
-	AHovertankCharacter();
+	AHovertankCharacter(const FObjectInitializer& ObjectInitializer);
 
 	void OnConstruction(const FTransform& Transform) override;
 	void NotifyControllerChanged() override;
@@ -36,6 +37,8 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Input")
 		void HandleJumpStopping();
 #pragma endregion
+
+	UHovertankMovementComponent* GetHoverMovementComponent() const;
 
 
 protected:
@@ -83,6 +86,10 @@ private:
 	UPROPERTY( BlueprintReadWrite, EditDefaultsOnly,
 			   meta = ( DisplayName = "Follow Camera", Category = "Component", AllowPrivateAccess = "true" ) )
 		TObjectPtr<UCameraComponent> FollowCamera = nullptr;
+		
+	UPROPERTY( BlueprintReadWrite, EditDefaultsOnly,
+			   meta = ( DisplayName = "Movement", Category = "Component", AllowPrivateAccess = "true" ) )
+		TObjectPtr<UHovertankMovementComponent> MovementComp = nullptr;
 
 	UPROPERTY( BlueprintReadWrite, EditDefaultsOnly,
 		   meta = ( DisplayName = "Steer", Category = "Input", AllowPrivateAccess = "true" ) )
