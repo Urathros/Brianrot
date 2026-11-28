@@ -45,12 +45,6 @@ private:
 	FVector MouseWorldDirection;
 	FVector AimDirection;
 	FRotator AimRotation;
-
-	UPROPERTY(EditAnywhere, Category = "Turret")
-	float FixedYawDeg = 90.0f;
-	 
-	UPROPERTY(EditAnywhere, Category = "Turret")
-	float FixedPitchDeg = 0.0f;
 	 
 	private:
 	float SmoothedRollDeg = 0.0f;
@@ -85,11 +79,11 @@ private:
 	
 	UPROPERTY( BlueprintReadWrite, EditDefaultsOnly,
 			   meta = ( DisplayName = "Min Rotation Limit", Category = "Computing", AllowPrivateAccess = "true" ) )
-		float MinRotaLimit = -75.0f;
+		float MinRotaLimit = -55.0f;
 
 	UPROPERTY( BlueprintReadWrite, EditDefaultsOnly,
 			   meta = (DisplayName = "Max Rotation Limit", Category = "Computing", AllowPrivateAccess = "true" ) )
-		float MaxRotaLimit = 75.0f;
+		float MaxRotaLimit = 55.0f;
 
 	UPROPERTY( BlueprintReadWrite, EditDefaultsOnly,
 			   meta = ( DisplayName = "Aim Rotation Offset", Category = "Computing", AllowPrivateAccess = "true" ) )
