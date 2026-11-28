@@ -45,17 +45,29 @@ AHovertankCharacter::AHovertankCharacter(const FObjectInitializer& ObjectInitial
 
 	TurretMeshComp->SetupAttachment(GetMesh());
 
-	MuzzlePoint = CreateDefaultSubobject<USceneComponent>(TEXT("Muzzle Point"));
+	LeftMuzzlePoint = CreateDefaultSubobject<USceneComponent>(TEXT("Left Muzzle Point"));
 
 
-	if (!MuzzlePoint)
+	if (!LeftMuzzlePoint)
 	{
 		UE_LOG(LogTemp, Error,
-			TEXT("Muzzle Point Component couldn't load!"));
+			TEXT("Left Muzzle Point Component couldn't load!"));
 		return;
 	}
 
-	MuzzlePoint->SetupAttachment(TurretMeshComp);
+	LeftMuzzlePoint->SetupAttachment(TurretMeshComp);
+
+	RightMuzzlePoint = CreateDefaultSubobject<USceneComponent>(TEXT("Right Muzzle Point"));
+
+
+	if (!RightMuzzlePoint)
+	{
+		UE_LOG(LogTemp, Error,
+			TEXT("Right Muzzle Point Component couldn't load!"));
+		return;
+	}
+
+	RightMuzzlePoint->SetupAttachment(TurretMeshComp);
 
 	
 	if(!CameraBoom) CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
@@ -121,6 +133,31 @@ void AHovertankCharacter::NotifyControllerChanged()
 	if (TurretMoveComp && PC) TurretMoveComp->SetPlayerController(PC);
 }
 
+
+void AHovertankCharacter::SpawnBullet(TObjectPtr < USceneComponent> MuzzlePoint)
+{
+	auto Dir = MuzzlePoint->GetComponentQuat().RotateVector(MuzzleLocalBarrelDir);
+	Dir.X = 0.0f;
+	Dir = Dir.GetSafeNormal();
+
+	auto SpawnParams = FActorSpawnParameters();
+	SpawnParams.Owner = this;
+	SpawnParams.Instigator = this;
+
+	auto SpawnTransform = MuzzlePoint->GetComponentTransform();
+	const auto RollFix = FQuat(FVector::ForwardVector, FMath::DegreesToRadians(90.0f));
+	SpawnTransform.SetRotation(SpawnTransform.GetRotation() * RollFix);
+	SpawnTransform.SetScale3D(FVector::OneVector);
+
+	if (auto* Bullet = GetWorld()->SpawnActor<ABulletActor>(BulletAsset, SpawnTransform, SpawnParams))
+	{
+		Bullet->SetDirection(Dir);
+		Bullet->SetSpeed(1000.0f);
+
+		UE_LOG(LogTemp, Warning, TEXT("Dir: %s"), *Dir.ToString());
+	}
+}
+
 void AHovertankCharacter::HandleMovingRight(const float Value)
 {
 	AddMovementInput(FVector::RightVector, Value);
@@ -141,31 +178,14 @@ void AHovertankCharacter::HandleJumpStopping()
 	StopJumping();
 }
 
+
 void AHovertankCharacter::HandleShooting()
 {
-	if (!GetWorld() || !BulletAsset || !MuzzlePoint)
+	if (!GetWorld() || !BulletAsset || !LeftMuzzlePoint)
 		return;
 
-	auto Dir = MuzzlePoint->GetComponentQuat().RotateVector(MuzzleLocalBarrelDir);
-	Dir.X = 0.0f;
-	Dir = Dir.GetSafeNormal();
-
-	auto SpawnParams = FActorSpawnParameters();
-	SpawnParams.Owner = this;
-	SpawnParams.Instigator = this;
-
-	auto SpawnTransform = MuzzlePoint->GetComponentTransform();
-	const auto RollFix = FQuat(FVector::ForwardVector, FMath::DegreesToRadians(90.0f));
-	SpawnTransform.SetRotation(SpawnTransform.GetRotation() * RollFix);
-	SpawnTransform.SetScale3D(FVector::OneVector);
-
-	if (auto* Bullet = GetWorld()->SpawnActor<ABulletActor>(BulletAsset, SpawnTransform, SpawnParams))
-	{
-		Bullet->SetDirection(Dir);
-		Bullet->SetSpeed(200.0f);
-
-		UE_LOG(LogTemp, Warning, TEXT("Dir: %s"), *Dir.ToString());
-	}
+	SpawnBullet(LeftMuzzlePoint);
+	SpawnBullet(RightMuzzlePoint);
 }
 
 
@@ -217,9 +237,9 @@ void AHovertankCharacter::BeginPlay()
 {
 	Super::BeginPlay();
 
-	if (MuzzlePoint)
+	if (LeftMuzzlePoint)
 	{
-		MuzzleLocalBarrelDir = MuzzlePoint->GetComponentQuat().UnrotateVector(FVector::UpVector);
+		MuzzleLocalBarrelDir = LeftMuzzlePoint->GetComponentQuat().UnrotateVector(FVector::UpVector);
 	}
 }
 

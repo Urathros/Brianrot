@@ -24,6 +24,11 @@ public:
 	void OnConstruction(const FTransform& Transform) override;
 	void NotifyControllerChanged() override;
 
+private:
+
+	void SpawnBullet(TObjectPtr < USceneComponent> MuzzlePoint);
+public:
+
 #pragma region InputCallbacks
 	UFUNCTION(BlueprintCallable, Category = "Input")
 		void HandleMovingRight(const float Value);
@@ -38,7 +43,8 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Input")
 		void HandleJumpStopping();
 
-	UFUNCTION(BlueprintCallable, Category = "Input")
+
+		UFUNCTION(BlueprintCallable, Category = "Input")
 		void HandleShooting();
 
 	UFUNCTION(BlueprintCallable, Category = "Collision")
@@ -130,8 +136,13 @@ private:
 
 
 	UPROPERTY( BlueprintReadWrite, EditDefaultsOnly,
-			   meta = (DisplayName = "Muzzle Point", Category = "Component", AllowPrivateAccess = "true" ) )
-		TObjectPtr < USceneComponent> MuzzlePoint = nullptr;
+			   meta = (DisplayName = "Left Muzzle Point", Category = "Component", AllowPrivateAccess = "true" ) )
+		TObjectPtr < USceneComponent> LeftMuzzlePoint = nullptr;
+
+	
+	UPROPERTY( BlueprintReadWrite, EditDefaultsOnly,
+			   meta = (DisplayName = "Right Muzzle Point", Category = "Component", AllowPrivateAccess = "true" ) )
+		TObjectPtr < USceneComponent> RightMuzzlePoint = nullptr;
 
 	UPROPERTY( BlueprintReadWrite, EditDefaultsOnly,
 		   meta = ( DisplayName = "Steer", Category = "Input", AllowPrivateAccess = "true" ) )
