@@ -138,7 +138,7 @@ void AHovertankCharacter::HandleShooting()
 		SpawnParams.Owner = this;
 		SpawnParams.Instigator = this;
 
-		auto* bullet = GetWorld()->SpawnActor<ABulletActor>(BulletAsset, GetActorLocation(), GetActorRotation(), SpawnParams);
+		auto* bullet = GetWorld()->SpawnActor<ABulletActor>(BulletAsset, GetActorLocation(), TurretMeshComp->GetComponentRotation(), SpawnParams);
 
 		if (!bullet)
 		{
