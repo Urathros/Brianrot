@@ -11,6 +11,8 @@
 #include "GameFramework/SpringArmComponent.h"
 #include "Gameplay/HovertankMovementComponent.h"
 #include "Gameplay/TurretMoveComponent.h"
+#include "Components/SphereComponent.h"
+#include "Gameplay/EnemyActor.h"
 
 
 const FString AHovertankCharacter::TURRET_MESH_COMP_NAME = FString(TEXT("Turret Mesh"));
@@ -75,6 +77,15 @@ AHovertankCharacter::AHovertankCharacter(const FObjectInitializer& ObjectInitial
 	}
 	TurretMoveComp->SetRootComponent(RootComponent);
 
+	if (!Collision) Collision = CreateDefaultSubobject<USphereComponent>(TEXT("Collision"));
+	if(!Collision)
+	{
+		UE_LOG(LogTemp, Error, TEXT("Collider couldn't load!"));
+		return;
+	}
+	Collision->SetupAttachment(RootComponent);
+	Collision->SetSphereRadius(50.0f);
+	Collision->OnComponentBeginOverlap.AddDynamic(this, &AHovertankCharacter::HandleCollision);
 }
 
 void AHovertankCharacter::OnConstruction(const FTransform& Transform)
@@ -117,6 +128,13 @@ void AHovertankCharacter::HandleJumpStopping()
 {
 	StopJumping();
 }
+
+void AHovertankCharacter::HandleCollision(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
+{
+	if (OtherActor->IsA<AEnemyActor>())
+		if (auto* enemy = Cast<AEnemyActor>(OtherActor); enemy) RemoveHealth(enemy->GetCollisionDamage());
+}
+
 
 UHovertankMovementComponent* AHovertankCharacter::GetHoverMovementComponent() const
 {
