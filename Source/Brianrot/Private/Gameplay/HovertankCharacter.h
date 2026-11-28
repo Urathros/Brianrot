@@ -6,6 +6,7 @@
 #include "GameFramework/Character.h"
 #include "HovertankCharacter.generated.h"
 
+class BRIANROT_API ABulletActor;
 
 UCLASS()
 class AHovertankCharacter : public ACharacter
@@ -40,6 +41,12 @@ private:
 	UPROPERTY( BlueprintReadWrite, EditDefaultsOnly,
 			   meta = ( DisplayName = "Turret Mesh", Category = "Asset", AllowPrivateAccess = "true" ) )
 		TObjectPtr<UStaticMesh> TurretMeshAsset = nullptr;
+
+		
+	
+	UPROPERTY( BlueprintReadWrite, EditDefaultsOnly,
+			   meta = ( DisplayName = "Bullet", Category = "Asset", AllowPrivateAccess = "true" ) )
+		TSubclassOf<ABulletActor> BulletAsset = nullptr;
 
 	
 	UPROPERTY( BlueprintReadWrite, EditDefaultsOnly,

@@ -2,6 +2,7 @@
 
 
 #include "Gameplay/HovertankCharacter.h"
+#include "BulletActor.h"
 
 const FString AHovertankCharacter::TURRET_MESH_COMP_NAME = FString(TEXT("Turret Mesh"));
 
