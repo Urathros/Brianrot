@@ -6,6 +6,16 @@
 #include "Subsystems/GameInstanceSubsystem.h"
 #include "GameManager.generated.h"
 
+UENUM()
+enum class GamePhase : uint8
+{
+	None = 0,
+	Phase1,
+	Phase2,
+	Phase3,
+	Count UMETA(Hidden)
+};
+
 /**
  * 
  */
@@ -36,9 +46,16 @@ public:
 	auto RemoveScore(const uint64 a_value) -> UGameManager&;
 
 
+
+	auto GetPhase(void) const -> const GamePhase;
+
+	auto SetPhase(const GamePhase a_phase) -> UGameManager&;
+
+
 private:
 	// Controlls if the game is paused.
 	bool bPause = false;
 	uint64 Score = static_cast<uint64>(0);
+	GamePhase Phase = GamePhase::None;
 	
 };

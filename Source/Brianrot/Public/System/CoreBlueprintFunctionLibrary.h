@@ -6,6 +6,8 @@
 #include "Kismet/BlueprintFunctionLibrary.h"
 #include "CoreBlueprintFunctionLibrary.generated.h"
 
+enum class GamePhase : uint8;
+
 /**
  * 
  */
@@ -51,5 +53,18 @@ public:
 			   meta = ( DisplayName = "Remove Score", Category = "System" ) )
 		static void RemoveScore(  const int a_Score,
 								  const UObject* a_GameObject );
+
+	
+	
+	// Get Score of GameManager
+	UFUNCTION( BlueprintCallable, 
+			   meta = ( DisplayName = "Get Phase", Category = "System" ) )
+		static const GamePhase GetPhase( const UObject* a_GameObject );
+
+	// Set Score of GameManager
+	UFUNCTION( BlueprintCallable, 
+			   meta = ( DisplayName = "Set Phase", Category = "System" ) )
+		static void SetPhase(  const GamePhase a_Phase,
+							   const UObject* a_GameObject );
 	
 };

@@ -97,3 +97,15 @@ auto UGameManager::RemoveScore(const uint64 a_value) -> UGameManager&
 	Score -= a_value;
 	return *this;
 }
+
+
+auto UGameManager::GetPhase(void) const -> const GamePhase
+{
+	return Phase;
+}
+
+auto UGameManager::SetPhase(const GamePhase a_phase) -> UGameManager&
+{
+	Phase = a_phase;
+	return *this;
+}
