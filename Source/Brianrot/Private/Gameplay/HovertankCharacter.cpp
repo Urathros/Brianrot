@@ -11,6 +11,13 @@ AHovertankCharacter::AHovertankCharacter()
 
 }
 
+void AHovertankCharacter::OnConstruction(const FTransform& Transform)
+{
+	Super::OnConstruction(Transform);
+
+	if (ChassisMeshAsset) GetMesh()->SetSkeletalMesh(ChassisMeshAsset);
+}
+
 // Called when the game starts or when spawned
 void AHovertankCharacter::BeginPlay()
 {
