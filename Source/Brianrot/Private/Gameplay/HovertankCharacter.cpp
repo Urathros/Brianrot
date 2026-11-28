@@ -131,7 +131,7 @@ void AHovertankCharacter::HandleJumpStopping()
 
 void AHovertankCharacter::HandleShooting()
 {
-	UE_LOG(LogTemp, Warning, TEXT("Shooting Barbies all the time!"));
+	UE_LOG(LogTemp, Warning, TEXT("Shooting Bullets all the time!"));
 	if (GetWorld())
 	{
 		FActorSpawnParameters SpawnParams;
