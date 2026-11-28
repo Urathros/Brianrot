@@ -38,6 +38,9 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Input")
 		void HandleJumpStopping();
 
+	UFUNCTION(BlueprintCallable, Category = "Input")
+		void HandleShooting();
+
 	UFUNCTION(BlueprintCallable, Category = "Collision")
 		void HandleCollision( UPrimitiveComponent* OverlappedComponent,
 							  AActor* OtherActor,

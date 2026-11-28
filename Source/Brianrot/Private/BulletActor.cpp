@@ -12,6 +12,9 @@ ABulletActor::ABulletActor()
  	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
 
+	Root = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
+	SetRootComponent(Root);
+
 	if (!Collision) Collision = CreateDefaultSubobject<USphereComponent>(*COLLISION_NAME);
 	if (!Collision)
 	{
@@ -19,7 +22,7 @@ ABulletActor::ABulletActor()
 		return;
 	}
 
-	Collision->SetupAttachment(RootComponent);
+	Collision->SetupAttachment(Root);
 
 }
 

@@ -28,7 +28,10 @@ public:
 private:
 	static const FString COLLISION_NAME;
 
-	
+	UPROPERTY( BlueprintReadWrite, EditDefaultsOnly,
+			   meta = ( DisplayName = "Root", Category = "Component", AllowPrivateAccess = "true" ) )
+		TObjectPtr< USceneComponent> Root = nullptr;
+
 	UPROPERTY( BlueprintReadWrite, EditDefaultsOnly,
 			   meta = ( DisplayName = "Collision", Category = "Component", AllowPrivateAccess = "true" ) )
 		TObjectPtr<USphereComponent> Collision = nullptr;

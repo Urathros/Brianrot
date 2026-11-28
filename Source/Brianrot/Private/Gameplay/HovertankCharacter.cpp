@@ -129,6 +129,25 @@ void AHovertankCharacter::HandleJumpStopping()
 	StopJumping();
 }
 
+void AHovertankCharacter::HandleShooting()
+{
+	UE_LOG(LogTemp, Warning, TEXT("Shooting Barbies all the time!"));
+	if (GetWorld())
+	{
+		FActorSpawnParameters SpawnParams;
+		SpawnParams.Owner = this;
+		SpawnParams.Instigator = this;
+
+		auto* bullet = GetWorld()->SpawnActor<ABulletActor>(BulletAsset, GetActorLocation(), GetActorRotation(), SpawnParams);
+
+		if (!bullet)
+		{
+			UE_LOG(LogTemp, Error, TEXT("Bullet Component couldn't load!"));
+			return;
+		}
+	}
+}
+
 void AHovertankCharacter::HandleCollision(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
 {
 	if (OtherActor->IsA<AEnemyActor>())
@@ -206,6 +225,8 @@ void AHovertankCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInput
 	PlayerInputComponent->BindKey(EKeys::SpaceBar, IE_Released, this, &AHovertankCharacter::HandleJumpStopping);
 	PlayerInputComponent->BindKey(EKeys::W, IE_Released, this, &AHovertankCharacter::HandleJumpStopping);
 	PlayerInputComponent->BindKey(EKeys::Up, IE_Released, this, &AHovertankCharacter::HandleJumpStopping);
+
+	PlayerInputComponent->BindKey(EKeys::LeftMouseButton, IE_Released, this, &AHovertankCharacter::HandleShooting);
 
 }
 
