@@ -30,6 +30,11 @@ public:
 	void SetWidgetVisibility( UPARAM(meta = (Bitmask, BitmaskEnum = "EWidgetVisibility"))
 							  int32 Flags );
 
+
+	void SetLifeFull();
+	void SetLifeHalf();
+	void SetLifeLow();
+
 	virtual void BeginPlay() override;
 
 private:

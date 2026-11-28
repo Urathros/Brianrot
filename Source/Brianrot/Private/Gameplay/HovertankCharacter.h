@@ -111,6 +111,10 @@ private:
 			   meta = ( DisplayName = "Player Controller", Category = "System", AllowPrivateAccess = "true" ) )
 		TObjectPtr<APlayerController> PC = nullptr;
 
+	UPROPERTY( EditAnywhere, BlueprintReadWrite, 
+			   meta = ( DisplayName = "HUD", AllowPrivateAccess = "true" ) )
+		class AInGameHUD* HUD = nullptr;
+
 	UPROPERTY( BlueprintReadWrite, EditDefaultsOnly,
 			   meta = ( DisplayName = "Turret Mesh", Category = "Component", AllowPrivateAccess = "true" ) )
 		TObjectPtr<UStaticMeshComponent> TurretMeshComp = nullptr;

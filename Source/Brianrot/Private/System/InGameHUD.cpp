@@ -17,6 +17,21 @@ AInGameHUD::AInGameHUD()
 	if (!PauseClass) PauseClass = ConstructorHelpers::FClassFinder<UUserWidget>(*PAUSE_WIDGET_PATH).Class;
 }
 
+void AInGameHUD::SetLifeFull()
+{
+	if (HUDWidget) HUDWidget->SetLifeFull();
+}
+
+void AInGameHUD::SetLifeHalf()
+{
+	if (HUDWidget) HUDWidget->SetLifeHalf();
+}
+
+void AInGameHUD::SetLifeLow()
+{
+	if (HUDWidget) HUDWidget->SetLifeLow();
+}
+
 void AInGameHUD::SetWidgetVisibility(int32 Flags)
 {
 	const EWidgetVisibility VisFlags = static_cast<EWidgetVisibility>(Flags);

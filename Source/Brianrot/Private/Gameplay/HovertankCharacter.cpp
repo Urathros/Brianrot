@@ -13,6 +13,7 @@
 #include "Gameplay/TurretMoveComponent.h"
 #include "Components/SphereComponent.h"
 #include "Gameplay/EnemyActor.h"
+#include "System/InGameHUD.h"
 
 
 const FString AHovertankCharacter::TURRET_MESH_COMP_NAME = FString(TEXT("Turret Mesh"));
@@ -211,18 +212,27 @@ void AHovertankCharacter::SetHealth(const int a_Health)
 {
 	Health = a_Health;
 	if (Health <= 0) GameOver();
+	else if (Health >= 3) HUD->SetLifeFull();
+	else if (Health >= 2) HUD->SetLifeHalf();
+	else if (Health >= 1) HUD->SetLifeLow();
 }
 
 void AHovertankCharacter::AddHealth(const int a_Health)
 {
 	Health += a_Health;
 	if (Health <= 0) GameOver();
+	else if (Health >= 3) HUD->SetLifeFull();
+	else if (Health >= 2) HUD->SetLifeHalf();
+	else if (Health >= 1) HUD->SetLifeLow();
 }
 
 void AHovertankCharacter::RemoveHealth(const int a_Health)
 {
 	Health -= a_Health;
 	if (Health <= 0) GameOver();
+	else if (Health >= 3) HUD->SetLifeFull();
+	else if (Health >= 2) HUD->SetLifeHalf();
+	else if (Health >= 1) HUD->SetLifeLow();
 }
 
 void AHovertankCharacter::GameOver()
@@ -237,6 +247,9 @@ void AHovertankCharacter::GameOver()
 void AHovertankCharacter::BeginPlay()
 {
 	Super::BeginPlay();
+
+
+	if (const auto gameHUD = UGameplayStatics::GetPlayerController(this, 0)->GetHUD(); !HUD && gameHUD->IsA<AInGameHUD>()) HUD = Cast<AInGameHUD>(gameHUD);
 
 	if (LeftMuzzlePoint)
 	{
