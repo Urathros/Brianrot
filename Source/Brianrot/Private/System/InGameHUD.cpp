@@ -6,9 +6,9 @@
 #include "UI/DeathWidget.h"
 #include "UI/PauseMenuWidget.h"
 
-const FString AInGameHUD::HUD_WIDGET_PATH = FString(TEXT("WidgetBlueprint'/Game/Blueprints/Widgets/WBP_HUD'"));
-const FString AInGameHUD::DEATH_WIDGET_PATH = FString(TEXT("WidgetBlueprint'/Game/Blueprints/Widgets/WBP_Death'"));
-const FString AInGameHUD::PAUSE_WIDGET_PATH = FString(TEXT("WidgetBlueprint'/Game/Blueprints/Widgets/WBP_PauseMenu'"));
+const FString AInGameHUD::HUD_WIDGET_PATH = FString(TEXT("WidgetBlueprint'/Game/BlueprintsTanja/Widgets/WBP_HUD'"));
+const FString AInGameHUD::DEATH_WIDGET_PATH = FString(TEXT("WidgetBlueprint'/Game/BlueprintsTanja/Widgets/WBP_Death'"));
+const FString AInGameHUD::PAUSE_WIDGET_PATH = FString(TEXT("WidgetBlueprint'/Game/BlueprintsTanja/Widgets/WBP_PauseMenu'"));
 
 AInGameHUD::AInGameHUD()
 {

@@ -4,7 +4,7 @@
 #include "System/MenuHUD.h"
 #include "UI/MainMenuWidget.h"
 
-const FString AMenuHUD::MENU_WIDGET_PATH = FString(TEXT("WidgetBlueprint'/Game/Blueprints/Widgets/WBP_MainMenu'"));
+const FString AMenuHUD::MENU_WIDGET_PATH = FString(TEXT("WidgetBlueprint'/Game/BlueprintsTanja/Widgets/WBP_MainMenu'"));
 
 AMenuHUD::AMenuHUD()
 {
