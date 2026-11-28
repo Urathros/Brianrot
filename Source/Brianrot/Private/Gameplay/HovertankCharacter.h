@@ -41,7 +41,22 @@ public:
 
 	UHovertankMovementComponent* GetHoverMovementComponent() const;
 
+	UFUNCTION(BlueprintCallable)
+		const int GetHealth() const;
 
+	UFUNCTION(BlueprintCallable)
+		void SetHealth(const int a_Health);
+
+	
+
+	UFUNCTION(BlueprintCallable)
+		void AddHealth(const int a_Health);
+
+	UFUNCTION(BlueprintCallable)
+		void RemoveHealth(const int a_Health);
+
+	UFUNCTION(BlueprintCallable)
+		void GameOver();
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
@@ -99,5 +114,9 @@ private:
 	UPROPERTY( BlueprintReadWrite, EditDefaultsOnly,
 		   meta = ( DisplayName = "Steer", Category = "Input", AllowPrivateAccess = "true" ) )
 	float Steer = 0.f;
+
+	UPROPERTY( BlueprintReadWrite, EditAnywhere,
+			   meta = (DisplayName = "Health", Category = "Input", ClampMin = "0", ClampMax = "3", AllowPrivateAccess = "true"))
+	int Health = 0;
 
 };

@@ -124,6 +124,34 @@ UHovertankMovementComponent* AHovertankCharacter::GetHoverMovementComponent() co
 	return (moveComp->IsA<UHovertankMovementComponent>()) ? Cast<UHovertankMovementComponent>(moveComp): nullptr;
 }
 
+const int AHovertankCharacter::GetHealth() const
+{
+	return Health;
+}
+
+void AHovertankCharacter::SetHealth(const int a_Health)
+{
+	Health = a_Health;
+	if (Health <= 0) GameOver();
+}
+
+void AHovertankCharacter::AddHealth(const int a_Health)
+{
+	Health += a_Health;
+	if (Health <= 0) GameOver();
+}
+
+void AHovertankCharacter::RemoveHealth(const int a_Health)
+{
+	Health -= a_Health;
+	if (Health <= 0) GameOver();
+}
+
+void AHovertankCharacter::GameOver()
+{
+	UE_LOG(LogTemp, Warning, TEXT("Game Over!"));
+}
+
 
 // Called when the game starts or when spawned
 void AHovertankCharacter::BeginPlay()
