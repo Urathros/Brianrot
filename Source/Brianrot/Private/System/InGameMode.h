@@ -16,5 +16,7 @@ class AInGameMode : public AGameModeBase
 
 public:
 	AInGameMode();
-	
+
+private:
+	static const FString HOVER_TANK_CHARA_PATH;
 };
