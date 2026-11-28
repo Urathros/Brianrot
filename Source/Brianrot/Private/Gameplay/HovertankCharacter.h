@@ -12,6 +12,9 @@ class UCameraComponent;
 class BRIANROT_API UHovertankMovementComponent;
 class BRIANROT_API UTurretMoveComponent;
 
+
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnPlayerDeath);
+
 UCLASS()
 class AHovertankCharacter : public ACharacter
 {
@@ -149,8 +152,12 @@ private:
 	float Steer = 0.f;
 
 	UPROPERTY( BlueprintReadWrite, EditAnywhere,
-			   meta = (DisplayName = "Health", Category = "Input", ClampMin = "0", ClampMax = "3", AllowPrivateAccess = "true"))
+			   meta = (DisplayName = "Health", Category = "Stats", ClampMin = "0", ClampMax = "3", AllowPrivateAccess = "true"))
 	int Health = 0;
 
 	FVector MuzzleLocalBarrelDir = FVector::UpVector;
+
+
+	UPROPERTY(BlueprintAssignable, Category = "Events")
+	FOnPlayerDeath OnDeath;
 };

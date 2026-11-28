@@ -228,6 +228,7 @@ void AHovertankCharacter::RemoveHealth(const int a_Health)
 void AHovertankCharacter::GameOver()
 {
 	UE_LOG(LogTemp, Warning, TEXT("Game Over!"));
+	OnDeath.Broadcast();
 	// Physics Collision Local
 }
 

@@ -11,6 +11,12 @@ AEnemyActor::AEnemyActor()
 
 }
 
+void AEnemyActor::Finalize()
+{
+	OnDeath.Broadcast();
+	Destroy();
+}
+
 int AEnemyActor::GetCollisionDamage(void) const
 {
 	return CollisionDamage;
@@ -19,6 +25,28 @@ int AEnemyActor::GetCollisionDamage(void) const
 void AEnemyActor::SetCollisionDamage(const int a_Dmg) 
 {
 	CollisionDamage = a_Dmg;
+}
+
+const int AEnemyActor::GetHealth() const
+{
+	return Health;
+}
+
+void AEnemyActor::SetHealth(const int a_Health)
+{
+	Health = a_Health;
+	if (Health <= 0) Finalize();
+}
+
+void AEnemyActor::AddHealth(const int a_Health)
+{
+	Health += a_Health;
+}
+
+void AEnemyActor::RemoveHealth(const int a_Health)
+{
+	Health -= a_Health;
+	if (Health <= 0) Finalize();
 }
 
 // Called when the game starts or when spawned

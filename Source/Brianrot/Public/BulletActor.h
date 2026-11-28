@@ -17,6 +17,16 @@ public:
 	// Sets default values for this actor's properties
 	ABulletActor();
 
+	UFUNCTION(BlueprintCallable, Category = "Collision")
+		void HandleCollision( UPrimitiveComponent* OverlappedComponent,
+							  AActor* OtherActor,
+							  UPrimitiveComponent* OtherComp,
+							  int32 OtherBodyIndex,
+							  bool bFromSweep,
+							  const FHitResult& SweepResult );
+
+	
+
 	UFUNCTION(BlueprintCallable)
 		void SetDirection(FVector a_Dir);
 
@@ -42,6 +52,11 @@ private:
 			   meta = ( DisplayName = "Collision", Category = "Component", AllowPrivateAccess = "true" ) )
 		TObjectPtr<USphereComponent> Collision = nullptr;
 
-	FVector Direction = FVector::ZeroVector;
-	float Speed = 0.0f;
+	UPROPERTY( BlueprintReadWrite, EditAnywhere,
+			   meta = (DisplayName = "Direction", Category = "Movement", AllowPrivateAccess = "true"))
+		FVector Direction = FVector::ZeroVector;
+
+	UPROPERTY( BlueprintReadWrite, EditAnywhere,
+			   meta = (DisplayName = "Speed", Category = "Movement", ClampMin = "0", ClampMax = "3", AllowPrivateAccess = "true"))
+		float Speed = 0.0f;
 };

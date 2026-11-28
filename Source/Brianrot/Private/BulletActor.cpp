@@ -3,6 +3,8 @@
 
 #include "BulletActor.h"
 #include <Components/SphereComponent.h>
+#include "Gameplay/HovertankCharacter.h"
+#include "Gameplay/EnemyActor.h"
 
 const FString ABulletActor::COLLISION_NAME = FString(TEXT("Collision"));
 
@@ -24,7 +26,24 @@ ABulletActor::ABulletActor()
 
 	Collision->SetupAttachment(Root);
 
+	Collision->OnComponentBeginOverlap.AddDynamic(this, &ABulletActor::HandleCollision);
+
 }
+
+
+void ABulletActor::HandleCollision(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
+{
+	if (OtherActor->IsA<AEnemyActor>())
+	{
+		if (auto* enemy = Cast<AEnemyActor>(OtherActor); enemy) enemy->RemoveHealth(1);
+	}
+	else if (!OtherActor->IsA<AHovertankCharacter>() && !OtherActor->IsA<ABulletActor>())
+	{
+		Destroy();
+	}
+
+}
+
 
 void ABulletActor::SetDirection(FVector a_Dir)
 {
