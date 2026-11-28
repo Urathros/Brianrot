@@ -3,14 +3,28 @@
 
 #include "Gameplay/HovertankCharacter.h"
 #include "BulletActor.h"
+#include <Kismet/GameplayStatics.h>
+#include "Engine/LocalPlayer.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "GameFramework/Controller.h"
+
 
 const FString AHovertankCharacter::TURRET_MESH_COMP_NAME = FString(TEXT("Turret Mesh"));
 
 // Sets default values
 AHovertankCharacter::AHovertankCharacter()
 {
- 	// Set this character to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
+
+	// Don't rotate when the controller rotates. Let that just affect the camera.
+	bUseControllerRotationPitch = false;
+	bUseControllerRotationYaw = false;
+	bUseControllerRotationRoll = false;
+
+	// Configure character movement
+	GetCharacterMovement()->bOrientRotationToMovement = true;
+ 	// Set this character to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
+	//PrimaryActorTick.bCanEverTick = true;
 
 	if (!TurretMeshComp) TurretMeshComp = CreateDefaultSubobject<UStaticMeshComponent>(*TURRET_MESH_COMP_NAME);
 
@@ -36,11 +50,41 @@ void AHovertankCharacter::OnConstruction(const FTransform& Transform)
 	if (TurretMeshAsset && TurretMeshComp) TurretMeshComp->SetStaticMesh(TurretMeshAsset);
 }
 
+void AHovertankCharacter::NotifyControllerChanged()
+{
+	Super::NotifyControllerChanged();
+
+	if (!PC) PC = GetController<APlayerController>();
+}
+
+void AHovertankCharacter::HandleMovingRight(const float Value)
+{
+	UE_LOG(LogTemp, Warning, TEXT("Hovertank moves right! %f"), Value);
+}
+
+void AHovertankCharacter::HandleMovingLeft(const float Value)
+{
+	UE_LOG(LogTemp, Warning, TEXT("Hovertank moves left! %f"), Value);
+	HandleMovingRight(-Value);
+}
+
+void AHovertankCharacter::HandleJumpStarting()
+{
+	UE_LOG(LogTemp, Warning, TEXT("Hovertank start jumping!"));
+}
+
+void AHovertankCharacter::HandleJumpStopping()
+{
+	UE_LOG(LogTemp, Warning, TEXT("Hovertank ends jumping!"));
+}
+
+
 // Called when the game starts or when spawned
 void AHovertankCharacter::BeginPlay()
 {
 	Super::BeginPlay();
-	
+
+
 }
 
 // Called every frame
@@ -48,12 +92,28 @@ void AHovertankCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
+	if (!PC) return;
+
+	Steer = 0.f;
+	if (PC->IsInputKeyDown(EKeys::D) || PC->IsInputKeyDown(EKeys::Right)) Steer += 1.f;
+	if (PC->IsInputKeyDown(EKeys::A) || PC->IsInputKeyDown(EKeys::Left))  Steer -= 1.f;
+
+	if (!FMath::IsNearlyZero(Steer))    HandleMovingRight(Steer);
 }
 
 // Called to bind functionality to input
 void AHovertankCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
+
+	if (!PlayerInputComponent) return;
+	PlayerInputComponent->BindKey(EKeys::SpaceBar, IE_Pressed, this, &AHovertankCharacter::HandleJumpStarting);
+	PlayerInputComponent->BindKey(EKeys::W, IE_Pressed, this, &AHovertankCharacter::HandleJumpStarting);
+	PlayerInputComponent->BindKey(EKeys::Up, IE_Pressed, this, &AHovertankCharacter::HandleJumpStarting);
+
+	PlayerInputComponent->BindKey(EKeys::SpaceBar, IE_Released, this, &AHovertankCharacter::HandleJumpStopping);
+	PlayerInputComponent->BindKey(EKeys::W, IE_Released, this, &AHovertankCharacter::HandleJumpStopping);
+	PlayerInputComponent->BindKey(EKeys::Up, IE_Released, this, &AHovertankCharacter::HandleJumpStopping);
 
 }
 

@@ -18,6 +18,23 @@ public:
 	AHovertankCharacter();
 
 	void OnConstruction(const FTransform& Transform) override;
+	void NotifyControllerChanged() override;
+
+#pragma region InputCallbacks
+	UFUNCTION(BlueprintCallable, Category = "Input")
+		void HandleMovingRight(const float Value);
+
+		
+	UFUNCTION(BlueprintCallable, Category = "Input")
+		void HandleMovingLeft(const float Value);
+
+	UFUNCTION(BlueprintCallable, Category = "Input")
+		void HandleJumpStarting();
+
+	UFUNCTION(BlueprintCallable, Category = "Input")
+		void HandleJumpStopping();
+#pragma endregion
+
 
 protected:
 	// Called when the game starts or when spawned
@@ -33,6 +50,7 @@ public:
 private:
 	static const FString TURRET_MESH_COMP_NAME;
 
+
 	UPROPERTY( BlueprintReadWrite, EditDefaultsOnly,
 			   meta = ( DisplayName = "Chassis Mesh", Category = "Asset", AllowPrivateAccess = "true" ) )
 		TObjectPtr<USkeletalMesh> ChassisMeshAsset = nullptr;
@@ -42,14 +60,22 @@ private:
 			   meta = ( DisplayName = "Turret Mesh", Category = "Asset", AllowPrivateAccess = "true" ) )
 		TObjectPtr<UStaticMesh> TurretMeshAsset = nullptr;
 
-		
-	
+private:
 	UPROPERTY( BlueprintReadWrite, EditDefaultsOnly,
 			   meta = ( DisplayName = "Bullet", Category = "Asset", AllowPrivateAccess = "true" ) )
 		TSubclassOf<ABulletActor> BulletAsset = nullptr;
 
 	
 	UPROPERTY( BlueprintReadWrite, EditDefaultsOnly,
+			   meta = ( DisplayName = "Player Controller", Category = "System", AllowPrivateAccess = "true" ) )
+	APlayerController* PC = nullptr;
+
+	UPROPERTY( BlueprintReadWrite, EditDefaultsOnly,
 			   meta = ( DisplayName = "Turret Mesh", Category = "Component", AllowPrivateAccess = "true" ) )
 		TObjectPtr<UStaticMeshComponent> TurretMeshComp = nullptr;
+
+	UPROPERTY( BlueprintReadWrite, EditDefaultsOnly,
+		   meta = ( DisplayName = "Steer", Category = "Input", AllowPrivateAccess = "true" ) )
+	float Steer = 0.f;
+
 };
