@@ -26,6 +26,17 @@ ABulletActor::ABulletActor()
 
 }
 
+void ABulletActor::SetDirection(FVector a_Dir)
+{
+	a_Dir.X = 0.0f;
+	Direction = a_Dir.GetSafeNormal();
+}
+
+void ABulletActor::SetSpeed(float a_Speed)
+{
+	Speed = a_Speed;
+}
+
 // Called when the game starts or when spawned
 void ABulletActor::BeginPlay()
 {
@@ -37,6 +48,6 @@ void ABulletActor::BeginPlay()
 void ABulletActor::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
-
+	SetActorLocation(GetActorLocation() + (Direction * Speed * DeltaTime));
 }
 

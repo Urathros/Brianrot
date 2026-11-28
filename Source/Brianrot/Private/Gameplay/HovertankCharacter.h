@@ -141,4 +141,5 @@ private:
 			   meta = (DisplayName = "Health", Category = "Input", ClampMin = "0", ClampMax = "3", AllowPrivateAccess = "true"))
 	int Health = 0;
 
+	FVector MuzzleLocalBarrelDir = FVector::UpVector;
 };

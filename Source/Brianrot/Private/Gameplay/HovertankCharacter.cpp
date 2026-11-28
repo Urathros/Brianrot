@@ -143,34 +143,31 @@ void AHovertankCharacter::HandleJumpStopping()
 
 void AHovertankCharacter::HandleShooting()
 {
-	UE_LOG(LogTemp, Warning, TEXT("Shooting Bullets all the time!"));
-	if (!GetWorld() || !BulletAsset || !MuzzlePoint) return;
-	if (GetWorld())
+	if (!GetWorld() || !BulletAsset || !MuzzlePoint)
+		return;
+
+	auto Dir = MuzzlePoint->GetComponentQuat().RotateVector(MuzzleLocalBarrelDir);
+	Dir.X = 0.0f;
+	Dir = Dir.GetSafeNormal();
+
+	auto SpawnParams = FActorSpawnParameters();
+	SpawnParams.Owner = this;
+	SpawnParams.Instigator = this;
+
+	auto SpawnTransform = MuzzlePoint->GetComponentTransform();
+	const auto RollFix = FQuat(FVector::ForwardVector, FMath::DegreesToRadians(90.0f));
+	SpawnTransform.SetRotation(SpawnTransform.GetRotation() * RollFix);
+	SpawnTransform.SetScale3D(FVector::OneVector);
+
+	if (auto* Bullet = GetWorld()->SpawnActor<ABulletActor>(BulletAsset, SpawnTransform, SpawnParams))
 	{
-		FActorSpawnParameters SpawnParams;
-		SpawnParams.Owner = this;
-		SpawnParams.Instigator = this;
+		Bullet->SetDirection(Dir);
+		Bullet->SetSpeed(200.0f);
 
-		auto SpawnTransform = MuzzlePoint->GetComponentTransform();
-
-		auto CorrectedRotation = SpawnTransform.Rotator();
-		CorrectedRotation.Roll += 90.0f;
-
-		SpawnTransform.SetRotation(CorrectedRotation.Quaternion());
-
-		ABulletActor* bullet = GetWorld()->SpawnActor<ABulletActor>(
-			BulletAsset,
-			SpawnTransform,
-			SpawnParams
-		);
-
-		if (!bullet)
-		{
-			UE_LOG(LogTemp, Error, TEXT("Bullet Component couldn't load!"));
-			return;
-		}
+		UE_LOG(LogTemp, Warning, TEXT("Dir: %s"), *Dir.ToString());
 	}
 }
+
 
 void AHovertankCharacter::HandleCollision(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
 {
@@ -211,6 +208,7 @@ void AHovertankCharacter::RemoveHealth(const int a_Health)
 void AHovertankCharacter::GameOver()
 {
 	UE_LOG(LogTemp, Warning, TEXT("Game Over!"));
+	// Physics Collision Local
 }
 
 
@@ -219,7 +217,10 @@ void AHovertankCharacter::BeginPlay()
 {
 	Super::BeginPlay();
 
-
+	if (MuzzlePoint)
+	{
+		MuzzleLocalBarrelDir = MuzzlePoint->GetComponentQuat().UnrotateVector(FVector::UpVector);
+	}
 }
 
 // Called every frame

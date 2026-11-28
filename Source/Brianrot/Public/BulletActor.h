@@ -17,6 +17,12 @@ public:
 	// Sets default values for this actor's properties
 	ABulletActor();
 
+	UFUNCTION(BlueprintCallable)
+		void SetDirection(FVector a_Dir);
+
+		
+	UFUNCTION(BlueprintCallable)
+		void SetSpeed(float a_Speed);
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
@@ -35,4 +41,7 @@ private:
 	UPROPERTY( BlueprintReadWrite, EditDefaultsOnly,
 			   meta = ( DisplayName = "Collision", Category = "Component", AllowPrivateAccess = "true" ) )
 		TObjectPtr<USphereComponent> Collision = nullptr;
+
+	FVector Direction = FVector::ZeroVector;
+	float Speed = 0.0f;
 };
