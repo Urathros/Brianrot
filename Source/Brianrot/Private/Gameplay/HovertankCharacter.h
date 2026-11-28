@@ -6,6 +6,7 @@
 #include "GameFramework/Character.h"
 #include "HovertankCharacter.generated.h"
 
+
 UCLASS()
 class AHovertankCharacter : public ACharacter
 {
@@ -29,12 +30,19 @@ public:
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
 private:
+	static const FString TURRET_MESH_COMP_NAME;
+
 	UPROPERTY( BlueprintReadWrite, EditDefaultsOnly,
-			   meta = ( DisplayName = "Chassis Mesh Asset", Category = "Asset", AllowPrivateAccess = "true" ) )
+			   meta = ( DisplayName = "Chassis Mesh", Category = "Asset", AllowPrivateAccess = "true" ) )
 		TObjectPtr<USkeletalMesh> ChassisMeshAsset = nullptr;
 
 	
 	UPROPERTY( BlueprintReadWrite, EditDefaultsOnly,
-			   meta = ( DisplayName = "Turret Mesh Asset", Category = "Asset", AllowPrivateAccess = "true" ) )
+			   meta = ( DisplayName = "Turret Mesh", Category = "Asset", AllowPrivateAccess = "true" ) )
 		TObjectPtr<UStaticMesh> TurretMeshAsset = nullptr;
+
+	
+	UPROPERTY( BlueprintReadWrite, EditDefaultsOnly,
+			   meta = ( DisplayName = "Turret Mesh", Category = "Component", AllowPrivateAccess = "true" ) )
+		TObjectPtr<UStaticMeshComponent> TurretMeshComp = nullptr;
 };
