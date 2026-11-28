@@ -7,6 +7,8 @@
 #include "HovertankCharacter.generated.h"
 
 class BRIANROT_API ABulletActor;
+class USpringArmComponent;
+class UCameraComponent;
 
 UCLASS()
 class AHovertankCharacter : public ACharacter
@@ -68,11 +70,19 @@ private:
 	
 	UPROPERTY( BlueprintReadWrite, EditDefaultsOnly,
 			   meta = ( DisplayName = "Player Controller", Category = "System", AllowPrivateAccess = "true" ) )
-	APlayerController* PC = nullptr;
+		TObjectPtr<APlayerController> PC = nullptr;
 
 	UPROPERTY( BlueprintReadWrite, EditDefaultsOnly,
 			   meta = ( DisplayName = "Turret Mesh", Category = "Component", AllowPrivateAccess = "true" ) )
 		TObjectPtr<UStaticMeshComponent> TurretMeshComp = nullptr;
+
+	UPROPERTY( BlueprintReadWrite, EditDefaultsOnly,
+			   meta = ( DisplayName = "Camera Boom", Category = "Component", AllowPrivateAccess = "true" ) )
+		TObjectPtr<USpringArmComponent> CameraBoom = nullptr;
+
+	UPROPERTY( BlueprintReadWrite, EditDefaultsOnly,
+			   meta = ( DisplayName = "Follow Camera", Category = "Component", AllowPrivateAccess = "true" ) )
+		TObjectPtr<UCameraComponent> FollowCamera = nullptr;
 
 	UPROPERTY( BlueprintReadWrite, EditDefaultsOnly,
 		   meta = ( DisplayName = "Steer", Category = "Input", AllowPrivateAccess = "true" ) )

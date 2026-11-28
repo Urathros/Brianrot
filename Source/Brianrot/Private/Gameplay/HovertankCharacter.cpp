@@ -7,6 +7,8 @@
 #include "Engine/LocalPlayer.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/Controller.h"
+#include "Camera/CameraComponent.h"
+#include "GameFramework/SpringArmComponent.h"
 
 
 const FString AHovertankCharacter::TURRET_MESH_COMP_NAME = FString(TEXT("Turret Mesh"));
@@ -36,6 +38,30 @@ AHovertankCharacter::AHovertankCharacter()
 	}
 
 	TurretMeshComp->SetupAttachment(GetMesh());
+
+	
+	if(!CameraBoom) CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
+	if (!CameraBoom)
+	{
+		UE_LOG(LogTemp, Error, TEXT("Camera Boom Component couldn't load!"));
+		return;
+	}
+	CameraBoom->SetupAttachment(RootComponent);
+	CameraBoom->bUsePawnControlRotation = true;
+	CameraBoom->bDoCollisionTest = false;
+	CameraBoom->SocketOffset = FVector::ZeroVector;
+	CameraBoom->TargetOffset = FVector::ZeroVector;
+
+
+	if (!FollowCamera) FollowCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FollowCamera"));
+
+	if (!FollowCamera)
+	{
+		UE_LOG(LogTemp, Error, TEXT("Follow Camera Component couldn't load!"));
+		return;
+	}
+	FollowCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
+	FollowCamera->bUsePawnControlRotation = false;
 
 }
 
@@ -92,9 +118,15 @@ void AHovertankCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
+	if (CameraBoom)
+	{
+		UE_LOG(LogTemp, Warning,
+			TEXT("Camera Distance: %f"),
+			CameraBoom->TargetArmLength);
+	}
 	if (!PC) return;
 
-	Steer = 0.f;
+	 Steer = 0.f;
 	if (PC->IsInputKeyDown(EKeys::D) || PC->IsInputKeyDown(EKeys::Right)) Steer += 1.f;
 	if (PC->IsInputKeyDown(EKeys::A) || PC->IsInputKeyDown(EKeys::Left))  Steer -= 1.f;
 
