@@ -262,6 +262,8 @@ void AHovertankCharacter::BeginPlay()
 	{
 		MuzzleLocalBarrelDir = LeftMuzzlePoint->GetComponentQuat().UnrotateVector(FVector::UpVector);
 	}
+
+	SetHealth(3);
 }
 
 // Called every frame
