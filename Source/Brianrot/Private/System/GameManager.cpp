@@ -83,6 +83,7 @@ auto UGameManager::GetScore(void) const -> const uint64
 auto UGameManager::SetScore(const uint64 a_Score) -> UGameManager&
 {
 	Score = a_Score;
+	OnScoreChanged.Broadcast();
 	return *this;
 }
 

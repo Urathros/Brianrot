@@ -16,6 +16,9 @@ enum class GamePhase : uint8
 	Count UMETA(Hidden)
 };
 
+
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnScoreChanged);
+
 /**
  * 
  */
@@ -57,5 +60,9 @@ private:
 	bool bPause = false;
 	uint64 Score = static_cast<uint64>(0);
 	GamePhase Phase = GamePhase::None;
+
+
+	UPROPERTY(BlueprintAssignable, Category = "Events")
+		FOnScoreChanged OnScoreChanged;
 	
 };
