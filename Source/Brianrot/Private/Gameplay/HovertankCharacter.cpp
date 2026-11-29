@@ -12,6 +12,7 @@
 #include "Gameplay/HovertankMovementComponent.h"
 #include "Gameplay/TurretMoveComponent.h"
 #include "Components/SphereComponent.h"
+#include "Components/CapsuleComponent.h"
 #include "Gameplay/EnemyActor.h"
 #include "System/InGameHUD.h"
 
@@ -24,6 +25,12 @@ AHovertankCharacter::AHovertankCharacter(const FObjectInitializer& ObjectInitial
 
 {
 	PrimaryActorTick.bCanEverTick = true;
+
+	GetCapsuleComponent()->SetCapsuleSize(
+		50.0f,  // Radius
+		50.0f  // Half Height
+	);
+
 
 	ChassisMoveComp = GetHoverMovementComponent();
 	if (!ChassisMoveComp) return;
